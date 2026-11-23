@@ -4,9 +4,10 @@ import hashlib
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -14,11 +15,19 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parent
 SNAPSHOT = ROOT / "data" / "minecraft_pilot.json"
 VIDEOS = {
-    "Spanish": "8znIQ02A20k",
+    "Spanish": "W69tjfH1-tI",
     "Hindi": "2Tvqdl3AsWE",
     "English": "PE2YZhcC4NY",
     "Hungarian": "jKs4IbOQHnI",
 }
+
+
+class CommentsDisabled(RuntimeError):
+    pass
+
+
+class ProcessingFailure(RuntimeError):
+    pass
 
 
 def api(resource, key, **params):
@@ -29,6 +38,10 @@ def api(resource, key, **params):
     except HTTPError as exc:
         detail = json.loads(exc.read()).get("error", {})
         reasons = [item.get("reason", "") for item in detail.get("errors", [])]
+        if "processingFailure" in reasons or exc.code in (429, 500, 502, 503, 504):
+            raise ProcessingFailure from exc
+        if "commentsDisabled" in reasons:
+            raise CommentsDisabled from exc
         raise RuntimeError(f"{resource}: HTTP {exc.code} {', '.join(reasons)}") from exc
 
 
@@ -47,8 +60,24 @@ def collect_video(language, video, key):
                   fields="nextPageToken,items(snippet(topLevelComment(id,snippet(publishedAt,textDisplay))))")
     # The endpoint has no date filter. Follow every page so older launch comments
     # on a popular trailer are reachable. Keep only comments inside the window.
+    status = "available"
     while True:
-        page = api("commentThreads", key, **params)
+        page = None
+        for attempt in range(3):
+            try:
+                page = api("commentThreads", key, **params)
+                break
+            except (ProcessingFailure, ConnectionError, TimeoutError, URLError):
+                if attempt == 2:
+                    status = "incomplete: YouTube pagination failure"
+                else:
+                    time.sleep(2 ** attempt)
+            except CommentsDisabled:
+                status = "comments disabled"
+                comments.clear()
+                break
+        if page is None:
+            break
         for thread in page["items"]:
             comment = thread["snippet"]["topLevelComment"]
             fields = comment["snippet"]
@@ -60,7 +89,8 @@ def collect_video(language, video, key):
         if not token:
             break
         params["pageToken"] = token
-    return dict(language=language, video_id=video_id, title=snippet["title"],
+    print(f"{language}: {status}, {len(comments)} collected in window", flush=True)
+    return dict(status=status, language=language, video_id=video_id, title=snippet["title"],
                 channel=snippet["channelTitle"], published_at=snippet["publishedAt"],
                 duration=video["contentDetails"]["duration"], comments=list(comments.values()))
 
@@ -88,7 +118,8 @@ def collect(key):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.parse_args()
-    key = os.environ.get("YOUTUBE_API_KEY")
+    key_file = ROOT / "api.txt"
+    key = key_file.read_text(encoding="utf-8-sig").strip() if key_file.is_file() else os.environ.get("YOUTUBE_API_KEY")
     if not key:
-        sys.exit("Set YOUTUBE_API_KEY in this terminal before collection.")
+        sys.exit("Put the YouTube API key in api.txt next to youtube_pilot.py.")
     collect(key)

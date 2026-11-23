@@ -225,3 +225,5 @@ __marimo__/
 # Local comment snapshots and manual annotations
 /data/
 .uv-cache/
+
+/api.txt
