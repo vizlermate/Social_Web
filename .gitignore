@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local comment snapshots and manual annotations
+/data/
+.uv-cache/
