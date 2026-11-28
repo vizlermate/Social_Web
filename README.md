@@ -1,33 +1,34 @@
-# Group 24 · One trailer, four languages
+# Group 24 · Game-to-film trailers on YouTube
 
-Which aspects of the *Minecraft* teaser do viewers discuss across its English, Hindi, Hungarian and Spanish YouTube uploads? We compare the topics people mention, such as casting, visual design and faithfulness to the game.
+The [paper notebook](Group24_paper.ipynb) compares the first 14 days of eight Minecraft and Mario uploads. It reproduces the three paper tables, the figure, and the voice and localisation follow-up. Extract the private coursework package in `dist/Group24_code_and_data.zip`, run `uv sync --locked` there, then `uv run --locked jupyter lab Group24_paper.ipynb` and choose **Run All Cells**. The two snapshots are included in that ZIP. Results are saved to `results/paper/`.
 
-## Pilot so far
+## Earlier Minecraft analysis
 
-The [collector](youtube_pilot.py) saved public top-level comments posted in the first 14 days after each upload. The [notebook](Group24_pilot.ipynb) selected 30 comments per upload with a fixed random seed. All 120 are ready for human review. Topic results are pending.
+[Group24_analysis.ipynb](Group24_analysis.ipynb) is the automated analysis for the Minecraft teaser case study. It compares 136,271 public top-level comments across English, Spanish, Hindi and Hungarian uploads during the first 14 days after each upload. The November 23 snapshot is fixed. The original [pilot notebook](Group24_pilot.ipynb) remains available for optional manual annotation.
 
-| Upload | Comments in the November 23 snapshot |
-| --- | ---: |
-| English | 129,585 |
-| Hindi | 565 |
-| Hungarian | 126 |
-| Spanish | 5,995 |
+## Reproduce the results
 
-These counts group comments by the video they appeared under. Reviewers check the language of each sampled comment. The Spanish upload has English audio with Spanish subtitles, and the Hungarian upload appeared 16 days after the English one. Both differences matter when interpreting the comparison.
+From this directory, run:
 
-## Run the notebook
+```powershell
+uv sync --locked
+uv run --locked jupyter lab Group24_analysis.ipynb
+```
 
-1. From the repo root, run `uv sync --locked`.
-2. Copy the team's `minecraft_pilot.json` snapshot and its matching `language_review_*.json` into `data/` to reproduce the pilot and continue the same annotations. Git ignores these files because they contain comment text.
-3. Run `uv run --locked jupyter lab Group24_pilot.ipynb`, open the notebook and select **Run All Cells**. Analysis of the saved files works offline. If the matching review file is missing, the notebook creates a blank sample from the snapshot.
+Choose **Run All Cells**. With the original snapshot at `data/minecraft_pilot.json`, the notebook recomputes the measurements offline. With only the files in `analysis_data/`, it recreates all tables and figures from their aggregate inputs. The saved notebook includes the results. The local coursework ZIP in `dist/` includes the private original snapshot for full reproduction; keep its circulation within the authorised course audience.
 
-To **collect a fresh snapshot**, enable YouTube Data API v3 and put the key on one line in `api.txt` beside the collector. Run `uv run --locked python youtube_pilot.py`. This replaces `data/minecraft_pilot.json`, so keep a copy of the previous snapshot with its review file. Git ignores `api.txt`.
+## What the analysis measures
 
-## Next steps
+- [analysis.py](analysis.py) checks ID uniqueness and the observation window. It counts explicit markers for visual design, casting/acting, game fidelity and voice/localisation. It repeats the comparison on unique texts and on comments assigned to the upload language at two fastText score thresholds.
+- [discovery.py](discovery.py) finds recurring terms independently for each upload using TF-IDF and nonnegative matrix factorisation. It compares two initialisations and exports component terms, sample sizes and stability.
+- [results/](results/) contains topic counts and rates, language-filter retention, exploratory themes and two PDF figures for the paper. Every percentage has a denominator. Topics can overlap.
 
-1. Independently label the same 10 English comments and agree on the topic definitions in the notebook.
-2. Each teammate reviews one upload's 30 comments in the current review file. Fill in `actual_language` and `topics`. Multiple topics are allowed. Leave `topics` as `null` until reviewed.
-3. Rerun the notebook to generate topic counts and a chart. Each percentage uses the number of topic-labelled comments whose actual language matches that upload.
-4. Use the pilot to decide whether to add another matched trailer. For automated analysis, validate the classifier on a fresh human-labelled sample in each language.
+Visual-design markers lead among the four categories on the English, Spanish and Hindi uploads. Voice/localisation markers lead on the Hungarian upload (13 of 126 comments). Only six Hindi-upload comments meet the 0.70 Hindi-language filter. These findings describe particular comment sections and word choices. The dictionaries and detector have no human accuracy assessment here.
 
-**Deliverables:** [LNCS paper](paper_1.png) by 20 December 2026 at 23:59 and [executed notebook with data](code.png) by 21 December at 23:59. The notebook should reproduce the figures and tables used in the paper.
+## Data and scope
+
+The Spanish teaser has English audio and Spanish subtitles. IGN Hungary posted the Hungarian dub 16 days later. Upload, channel, timing and language differ together. This study does not establish audience nationality, causal effects, attitudes or general patterns across films.
+
+[youtube_pilot.py](youtube_pilot.py) collects the data. For a new collection, store a YouTube Data API v3 key in the ignored `api.txt` file and run `uv run --locked python youtube_pilot.py`. This replaces the local snapshot. Preserve the study copy and its fingerprint before collecting again. No API key is needed for the saved analysis.
+
+**Course deadlines:** [Paper](paper_1.png), 20 December 2026 at 23:59. [Notebook and data](code.png), 21 December at 23:59.

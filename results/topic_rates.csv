@@ -1,0 +1,81 @@
+upload,scope,topic,mentions,denominator,percent
+English,All comments,Any marker,12350,129585,9.53
+English,All comments,Visual design,10483,129585,8.09
+English,All comments,Casting and acting,2427,129585,1.873
+English,All comments,Game fidelity,240,129585,0.185
+English,All comments,Voice and localisation,390,129585,0.301
+English,Unique texts,Any marker,12160,116711,10.419
+English,Unique texts,Visual design,10298,116711,8.824
+English,Unique texts,Casting and acting,2424,116711,2.077
+English,Unique texts,Game fidelity,238,116711,0.204
+English,Unique texts,Voice and localisation,390,116711,0.334
+English,Target language (0.70),Any marker,11513,97164,11.849
+English,Target language (0.70),Visual design,9768,97164,10.053
+English,Target language (0.70),Casting and acting,2291,97164,2.358
+English,Target language (0.70),Game fidelity,228,97164,0.235
+English,Target language (0.70),Voice and localisation,377,97164,0.388
+English,Target language (0.90),Any marker,9570,77069,12.417
+English,Target language (0.90),Visual design,8110,77069,10.523
+English,Target language (0.90),Casting and acting,1954,77069,2.535
+English,Target language (0.90),Game fidelity,195,77069,0.253
+English,Target language (0.90),Voice and localisation,326,77069,0.423
+Spanish,All comments,Any marker,547,5995,9.124
+Spanish,All comments,Visual design,443,5995,7.389
+Spanish,All comments,Casting and acting,106,5995,1.768
+Spanish,All comments,Game fidelity,22,5995,0.367
+Spanish,All comments,Voice and localisation,22,5995,0.367
+Spanish,Unique texts,Any marker,537,5719,9.39
+Spanish,Unique texts,Visual design,434,5719,7.589
+Spanish,Unique texts,Casting and acting,103,5719,1.801
+Spanish,Unique texts,Game fidelity,22,5719,0.385
+Spanish,Unique texts,Voice and localisation,22,5719,0.385
+Spanish,Target language (0.70),Any marker,500,4245,11.779
+Spanish,Target language (0.70),Visual design,404,4245,9.517
+Spanish,Target language (0.70),Casting and acting,96,4245,2.261
+Spanish,Target language (0.70),Game fidelity,21,4245,0.495
+Spanish,Target language (0.70),Voice and localisation,21,4245,0.495
+Spanish,Target language (0.90),Any marker,410,3030,13.531
+Spanish,Target language (0.90),Visual design,328,3030,10.825
+Spanish,Target language (0.90),Casting and acting,78,3030,2.574
+Spanish,Target language (0.90),Game fidelity,21,3030,0.693
+Spanish,Target language (0.90),Voice and localisation,17,3030,0.561
+Hindi,All comments,Any marker,49,565,8.673
+Hindi,All comments,Visual design,34,565,6.018
+Hindi,All comments,Casting and acting,6,565,1.062
+Hindi,All comments,Game fidelity,0,565,0.0
+Hindi,All comments,Voice and localisation,11,565,1.947
+Hindi,Unique texts,Any marker,49,560,8.75
+Hindi,Unique texts,Visual design,34,560,6.071
+Hindi,Unique texts,Casting and acting,6,560,1.071
+Hindi,Unique texts,Game fidelity,0,560,0.0
+Hindi,Unique texts,Voice and localisation,11,560,1.964
+Hindi,Target language (0.70),Any marker,1,6,16.667
+Hindi,Target language (0.70),Visual design,0,6,0.0
+Hindi,Target language (0.70),Casting and acting,0,6,0.0
+Hindi,Target language (0.70),Game fidelity,0,6,0.0
+Hindi,Target language (0.70),Voice and localisation,1,6,16.667
+Hindi,Target language (0.90),Any marker,1,5,20.0
+Hindi,Target language (0.90),Visual design,0,5,0.0
+Hindi,Target language (0.90),Casting and acting,0,5,0.0
+Hindi,Target language (0.90),Game fidelity,0,5,0.0
+Hindi,Target language (0.90),Voice and localisation,1,5,20.0
+Hungarian,All comments,Any marker,18,126,14.286
+Hungarian,All comments,Visual design,4,126,3.175
+Hungarian,All comments,Casting and acting,0,126,0.0
+Hungarian,All comments,Game fidelity,1,126,0.794
+Hungarian,All comments,Voice and localisation,13,126,10.317
+Hungarian,Unique texts,Any marker,18,126,14.286
+Hungarian,Unique texts,Visual design,4,126,3.175
+Hungarian,Unique texts,Casting and acting,0,126,0.0
+Hungarian,Unique texts,Game fidelity,1,126,0.794
+Hungarian,Unique texts,Voice and localisation,13,126,10.317
+Hungarian,Target language (0.70),Any marker,18,104,17.308
+Hungarian,Target language (0.70),Visual design,4,104,3.846
+Hungarian,Target language (0.70),Casting and acting,0,104,0.0
+Hungarian,Target language (0.70),Game fidelity,1,104,0.962
+Hungarian,Target language (0.70),Voice and localisation,13,104,12.5
+Hungarian,Target language (0.90),Any marker,17,89,19.101
+Hungarian,Target language (0.90),Visual design,4,89,4.494
+Hungarian,Target language (0.90),Casting and acting,0,89,0.0
+Hungarian,Target language (0.90),Game fidelity,1,89,1.124
+Hungarian,Target language (0.90),Voice and localisation,12,89,13.483

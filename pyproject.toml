@@ -6,4 +6,7 @@ dependencies = [
     "jupyterlab>=4,<5",
     "ipykernel>=6,<8",
     "matplotlib>=3.11.2",
+    "fast-langdetect>=1.2.0",
+    "scikit-learn>=1.9.1",
+    "regex>=2026.11.25",
 ]

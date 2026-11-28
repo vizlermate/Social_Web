@@ -1,0 +1,17 @@
+upload,component,sampled,vectorized,assigned,dominant_texts,seed_cosine,top_terms
+Spanish,1,3000,2798,2798,125,1.0,horrible / ve / ve horrible / encanta / horrible encanta / gusta
+Spanish,2,3000,2798,2798,240,1.0,steve / cuadrado / ese / ese steve / redondo / gordo
+Spanish,3,3000,2798,2798,2280,1.0,jack / black / jack black / mejor / pelicula / ve
+Spanish,4,3000,2798,2798,153,1.0,mierda / puta / puta mierda / eso / años / esa
+Hindi,1,560,432,432,92,0.973,pink / sheep / pink sheep / lama / rare / man
+Hindi,2,560,432,432,120,1.0,steve / need / like / did / young / look
+Hindi,3,560,432,432,138,0.01,gta / got / got gta / vi / gta vi / game
+Hindi,4,560,432,432,82,0.949,chapri / number / number chapri / girl / lol / like
+English,1,3000,2747,2747,204,1.0,black / jack / jack black / black steve / blue / steve jack
+English,2,3000,2747,2747,2199,1.0,like / looks / looks like / just / bad / better
+English,3,3000,2747,2747,171,1.0,steve / black steve / white / steve old / isn / steve black
+English,4,3000,2747,2747,173,1.0,mode / story mode / story / better / ve / sorry
+Hungarian,1,126,79,79,23,0.754,vagyok / steve / steve vagyok / istván / mert / amúgy
+Hungarian,2,126,79,79,16,0.876,jó / szinkron / na / amúgy / jobban / elég
+Hungarian,3,126,79,79,19,0.001,még / lett / így / szar / magyar / előzetes
+Hungarian,4,126,79,79,21,1.0,black / jack / jack black / filmet / rossz / lenne

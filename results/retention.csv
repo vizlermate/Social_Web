@@ -1,0 +1,17 @@
+upload,scope,comments,retained_percent
+English,All comments,129585,100.0
+English,Unique texts,116711,90.07
+English,Target language (0.70),97164,74.98
+English,Target language (0.90),77069,59.47
+Spanish,All comments,5995,100.0
+Spanish,Unique texts,5719,95.4
+Spanish,Target language (0.70),4245,70.81
+Spanish,Target language (0.90),3030,50.54
+Hindi,All comments,565,100.0
+Hindi,Unique texts,560,99.12
+Hindi,Target language (0.70),6,1.06
+Hindi,Target language (0.90),5,0.88
+Hungarian,All comments,126,100.0
+Hungarian,Unique texts,126,100.0
+Hungarian,Target language (0.70),104,82.54
+Hungarian,Target language (0.90),89,70.63
