@@ -5,7 +5,7 @@ We compared 138,495 top-level comments from the first 14 days of eight Minecraft
 ## Explore the data
 
 - **Compare uploads.** Open the [eight-row overview](results/upload_overview.csv). Each topic column counts comments that mention it. A comment can match several topics. The [paper figure](results/paper/marker-shares.pdf) shows which topic leads on each upload.
-- **Read comments.** Extract the private coursework ZIP (`dist/Group24_code_and_data.zip`) and open a file in `data/readable/`, such as `mario_spanish.csv`. Each row shows the time, comment and matched topics. A blank topic means the dictionary found no match. Keep individual comments within the course group and assessors.
+- **Read comments.** Get `Group24_code_and_data.zip` privately from the group, extract it, and open a file in `data/readable/`, such as `mario_spanish.csv`. Each row shows the time, comment and matched topics. A blank topic means the dictionary found no match. Keep individual comments within the group and assessors.
 
 ## Reproduce the paper
 

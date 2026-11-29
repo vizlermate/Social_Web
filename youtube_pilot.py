@@ -7,6 +7,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -114,10 +115,13 @@ def collect(key, film="minecraft"):
     for language, video_id in uploads.items():
         print(f"Collecting {language}...", flush=True)
         videos.append(collect_video(language, by_id[video_id], key))
+    failed = [v["language"] for v in videos if v["status"] != "available"]
+    if failed and destination.exists():
+        raise RuntimeError(f"Collection incomplete for {', '.join(failed)}. "
+                           f"Kept the existing {destination.name}.")
     snapshot = dict(collected_at=datetime.now(timezone.utc).isoformat(), window_days=14,
                     videos=videos)
     destination.parent.mkdir(exist_ok=True)
-    from tempfile import NamedTemporaryFile
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,
                             delete=False, suffix=".tmp") as stream:
         json.dump(snapshot, stream, ensure_ascii=False)

@@ -1,4 +1,4 @@
-"""Offline measurements for the Minecraft teaser case study."""
+"""Offline measurements for the Minecraft and Mario trailer case studies."""
 import csv
 import hashlib
 import html
