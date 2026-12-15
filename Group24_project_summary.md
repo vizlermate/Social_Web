@@ -1,6 +1,6 @@
 # Group 24 · Two films, four languages, eight conversations
 
-*The Social Web · Project notes for the video presentation*
+*The Social Web · Project notes for the video presentation and notebook submission*
 
 ## The project in one minute
 
@@ -12,7 +12,9 @@ We looked for words and phrases about visuals, casting, faithfulness to the game
 
 The words behind a result matter, too. On English Mario, 270 comments matched the voice category, but only 10 of those explicitly mentioned dubbing or subtitles. We can say what wording appeared. Whether people approved of the voices remains an open question.
 
-**In these notes** · [Study design](#what-we-compared) · [Project history](#how-the-project-developed) · [Collection](#how-we-collected-the-comments) · [Counting rules](#how-one-comment-becomes-a-count) · [Results](#what-we-found) · [Checks](#what-changed-when-we-tested-our-choices) · [Video guide](#presenting-the-project) · [Reproduction](#how-to-reproduce-the-results)
+**For a quick walkthrough**, open [Group24_paper.ipynb](Group24_paper.ipynb). The three tables and the figure are saved alongside the code that produced them. All three notebooks can run independently from the extracted submission ZIP without a YouTube API key.
+
+**In these notes** · [Study design](#what-we-compared) · [Project history](#how-the-project-developed) · [Collection](#how-we-collected-the-comments) · [Counting rules](#how-one-comment-becomes-a-count) · [Results](#what-we-found) · [Checks](#what-changed-when-we-tested-our-choices) · [Video guide](#presenting-the-project) · [Saved outputs](#what-we-included-in-the-submission) · [Reproduction](#how-to-reproduce-the-results)
 
 ## What we compared
 
@@ -39,13 +41,13 @@ The footage corresponded within each campaign, but the viewing conditions differ
 
 ## How the project developed
 
-The repository contains three notebooks. Each answers a different question. **[Group24_paper.ipynb](Group24_paper.ipynb) is the source for the two-film presentation.**
+We started by checking which uploads we could compare, explored the Minecraft comments, then repeated the comparison for Mario. We kept each stage in a separate notebook so readers can see which decisions carried over into the paper.
 
 ### 1. Could we compare four Minecraft uploads?
 
-[Group24_pilot.ipynb](Group24_pilot.ipynb) checked availability, publication times, durations and counts. We also built a way to review language and topics by hand. Sorting by hashed comment ID and sampling with seed 24 gave us 30 comments per upload, 120 in total. The notebook keeps a separate review file for each snapshot so rerunning it preserves existing work.
+[Group24_pilot.ipynb](Group24_pilot.ipynb) checked availability, publication times, durations and counts. We also built a way to review language and topics by hand. A random sample from all Minecraft comments would have given us almost entirely English-upload comments. To give each upload equal space in the review, we sorted by hashed comment ID and used seed 24 to draw 30 comments per upload, 120 in total. The notebook keeps a separate review file for each snapshot so rerunning it preserves existing work.
 
-The pilot allowed several specific topics per comment, plus standalone labels for general reactions and other material. The proposed human comparison would have used reviewed comments whose language matched the upload. In the review file for the study snapshot, **all 120 entries still had blank language and topic fields**. The sample demonstrates the review process. It provides no accuracy estimate, and the final counts use the full saved comment sections.
+The pilot allowed several specific topics per comment, plus standalone labels for general reactions and other material. The proposed human comparison would have used reviewed comments whose language matched the upload. **All 120 entries were unlabelled.** The zeros in the saved output refer to completed labels. Plotting zero mention rates would imply that reviewers had read the sample and found no mentions, so the final cell explains why there is no manual topic chart. We cannot estimate dictionary accuracy from this sample.
 
 ### 2. What could we learn from Minecraft alone?
 
@@ -57,13 +59,15 @@ We fitted the model twice, with random seeds 24 and 42, then paired groups acros
 
 ### 3. Would the Minecraft pattern recur on Mario?
 
-We added four Mario uploads and applied the same dictionary and time window. The paper notebook reads both snapshots, runs [analysis.py](analysis.py), computes the rankings and checks, and exports the tables and figure used in the paper. The four categories come from explicit rules. Neither the exploratory groups nor the pilot labels determine the final rankings.
+We added four Mario uploads and kept the Minecraft dictionary and time window. A word like *voice* had to count the same way on a video with 26 comments as on one with 129,585. Fitting a new topic model to each section would have made it hard to tell whether the leading topic changed or the model simply grouped the words differently.
+
+[Group24_paper.ipynb](Group24_paper.ipynb) reads both snapshots and calls [analysis.py](analysis.py) to count matches across the full comment sections. The notebook generates the displayed tables and their LaTeX versions from the same rows. It also reports the film totals, the English Minecraft share of the full dataset, and the leading category under each filter. Neither the exploratory groups nor the pilot labels determine those rankings.
 
 ## How we collected the comments
 
 We retrieved Minecraft on **23 November 2026** (136,271 comments) and Mario on **28 November 2026** (2,224 comments). These are retrieval dates. The comments themselves came from the trailers' launch periods in 2024 and 2022. A comment deleted or hidden before retrieval could no longer appear in our data.
 
-The [collector](youtube_pilot.py) uses the YouTube Data API v3. A top-level comment starts a thread directly under a video. We excluded replies within threads and did not weight comments by likes or views.
+The [collector](youtube_pilot.py) uses the YouTube Data API v3. We chose top-level comments because each starts a new thread under the video. A reply can be a reaction to another commenter, so we left replies out. We gave each comment equal weight regardless of likes or views.
 
 1. **Identify the videos.** `CASES` holds the eight video IDs. `collect()` retrieves the metadata with `videos.list` and checks that every requested video is present.
 2. **Read the threads.** `collect_video()` requests up to 100 threads per page in time order through `commentThreads.list`. It follows each `nextPageToken` to reach older comments, taking only the top-level comment from each thread.
@@ -92,7 +96,7 @@ Here is a miniature example using invented text. Each row represents one comment
 
 | Example | What the code counts | Why |
 |---|---|---|
-| “CGI, CGI! The actor is great.” | Visual + casting | Repeating CGI still gives one visual match. |
+| “The CGI is great, but the CGI can't save the acting.” | Visual + casting | Repeating CGI still gives one visual match. The word “acting” triggers a second category. |
 | “I liked the voice acting.” | Voice + casting | The word `acting` also satisfies the casting rule. |
 | “Jack Black!” | No category | The name alone gives no explicit casting term. |
 | “The dub sounds good.” | Voice | It also qualifies for the narrower dubbing check. |
@@ -154,7 +158,7 @@ We ran each check on the full upload independently. The columns below show how m
 
 **Keeping the first occurrence of each distinct, nonempty normalised text per upload preserved all eight leaders.** English Minecraft went from 10,483 visual matches in 129,585 comments to 10,298 in 116,711 distinct texts. The rate changed from 8.1% to 8.8%, even though the ranking stayed the same. This check addresses copied wording. It cannot identify repeat authors or bots.
 
-**To test the language filter**, we required at least five alphabetic characters after normalisation. The fastText lite model in `fast-langdetect` then had to rank the upload's target language first and give it a score at or above the chosen threshold. The scores are model outputs. We have no human accuracy estimate for these comments.
+**To test the language filter**, we required at least five alphabetic characters after normalisation. The fastText lite model in `fast-langdetect` then had to rank the upload's target language first. We compared a more permissive cutoff (0.70) with a stricter one (0.90) to see how quickly the sample shrank and whether the leader changed. A score of 0.90 does not mean we measured 90% accuracy. We have no human accuracy estimate for these comments.
 
 Both thresholds preserved the six English, Spanish and Hungarian leaders. On Hindi Minecraft, six comments survived at 0.70 and five at 0.90. Each subset contained one voice match and no visual matches. On Hindi Mario, both subsets were empty. **An empty subset has no mention rate.** We cannot conclude that nobody wrote in Hindi.
 
@@ -187,26 +191,40 @@ This is one way to divide the existing ten slides into four speaking parts. The 
 | Slides | Question to answer | What to show or say |
 |---|---|---|
 | 1–2 | Why compare separate uploads? | Start with the teaser question. Point out that 129,585 comments came from one upload and just 8,910 from the other seven combined. |
-| 3–5 | How did we count a mention? | Explain the 14-day window and the Spanish and Hungarian cases. Use “CGI, CGI! The actor is great.” to demonstrate two categories and one comment. |
+| 3–5 | How did we count a mention? | Explain the 14-day window and the Spanish and Hungarian cases. Use the notebook's CGI and acting example to demonstrate two categories and one comment. |
 | 6–7 | What did adding Mario change? | Read across the three pairs that switched. Flag the two Hungarian Mario matches. Then walk through 2,028 → 270 → 10 to explain the change of denominator. |
 | 8–10 | How much can we conclude? | Show 565 → 6 and 53 → 0. Explain why we kept mixed-language discussion. Close with the limits of one upload per case and the need for bilingual validation. |
 
-**If showing the code**, open `TERMS` in [analysis.py](analysis.py), then the main table and chart in the paper notebook. Finish with its last cell to show where 10/270 comes from. The [eight-row overview](results/upload_overview.csv) is a convenient alternative for a quick screen share.
+**For a short screen share**, open the saved paper notebook. Start with the output under Table 1 showing that one upload supplied 93.6% of the comments. Read the English pair in Figure 1, then scroll to the last **code** cell for the 10/270 result. The closing Markdown cell explains what adding Mario changed. You can show the entire sequence without running code or opening a raw comment file.
 
 **Keep individual comments out of the recording.** We omitted usernames, author IDs and profile links, but someone could still search for a distinctive sentence and identify its author. Keep the raw JSON, review files, individual comment CSVs and private ZIP within the team and assessors. Keep the API key off screen. Use the aggregate chart and invented examples for the video.
+
+## What we included in the submission
+
+The private **`Group24_code_and_data.zip`** contains the three executed notebooks, both JSON snapshots, the Python scripts, the [README](README.md), the locked environment files and the exported results. The older `Group24_notebook_and_data.zip` covers Minecraft alone. The table below shows what a reader can inspect before running anything.
+
+| Notebook | Saved outputs | What to look for |
+|---|---|---|
+| [Group24_paper.ipynb](Group24_paper.ipynb) | Three tables, Figure 1, sample totals, rankings and dubbing counts | Start here for the two-film comparison. The final code cell changes the denominator from all comments to voice matches. |
+| [Group24_analysis.ipynb](Group24_analysis.ipynb) | Three tables and two plots | Compare the Minecraft mention rates and the share of comments retained by each filter. The last table shows how stable the exploratory word groups were across runs. |
+| [Group24_pilot.ipynb](Group24_pilot.ipynb) | Four video links, collection details, review counts and a message explaining the missing manual plot | Follow how we selected the uploads and prepared the 120-comment review sample. |
+
+Each notebook has five code cells with saved outputs. The Markdown around them explains the choices behind the code, including the Spanish replacement, the two-week window, the fixed dictionary and the two language cutoffs. The [README](README.md) separates the steps for reproducing the paper from the optional steps for collecting new data.
 
 ## How to reproduce the results
 
 **For a quick check with only the repository**, open [results/paper/counts.csv](results/paper/counts.csv). It has 192 rows, covering eight uploads × four ways of selecting comments × six measures (total, any match and four categories). Filter for `Mario`, `English` and `All comments` to find the total of 2,028 and the voice count of 270. The narrower count of 10 appears in the notebook's last output.
 
-**For a full rerun**, extract the team's private `Group24_code_and_data.zip`. It includes `data/minecraft_pilot.json` and `data/mario_14d.json`. The older `Group24_notebook_and_data.zip` covers Minecraft alone. The code repository excludes the raw data. From the extracted two-film folder, run these commands in PowerShell with `uv` installed.
+**For a full rerun**, extract the entire `Group24_code_and_data.zip` so the notebooks can find the scripts and the two snapshots, `data/minecraft_pilot.json` and `data/mario_14d.json`. Git excludes those snapshots because they contain individual comments. From the extracted folder, run these commands in PowerShell with `uv` installed. The first command may need internet access to install the locked dependencies.
 
 ```powershell
 uv sync --locked
 uv run --locked jupyter lab Group24_paper.ipynb
 ```
 
-Choose **Run All Cells**. After environment setup, the analysis uses the saved snapshots and needs no YouTube key. The collector can replace the study files, so use a separate copy for any new collection. New data may differ and will fail the paper notebook's fingerprint check.
+Choose **Run All Cells**. The paper notebook reads both snapshots directly. To run either earlier notebook, open it in the same JupyterLab session. Each reads the Minecraft snapshot independently. There is no required execution order.
+
+**Only fresh YouTube collection needs an API key.** The ZIP excludes the key. Even the pilot can list the videos without contacting YouTube because it imports the saved video IDs. Running the collector again could replace the study files and cause the paper's fingerprint check to fail, so use a separate copy for any new collection.
 
 | Where to look | What it contains |
 |---|---|
@@ -216,6 +234,8 @@ Choose **Run All Cells**. After environment setup, the analysis uses the saved s
 | [export_readable.py](export_readable.py) | Rebuilds the aggregate overview and eight private chronological CSVs with timestamps, text and matched categories |
 | [analysis_data/](analysis_data/) and [results/topic_rates.csv](results/topic_rates.csv) | Earlier Minecraft-only aggregates. The exploratory notebook can recreate its tables and plots from these saved aggregates without raw comments. |
 
-### Reproduction check on 15 December 2026
+### How we checked the submission
 
-All 15 code cells across the three notebooks ran successfully using temporary copies of the saved data. The pilot reproduced the 120-row sample. The regenerated paper counts, three LaTeX tables, exploratory CSVs, overview and eight private comment exports matched their saved versions byte for byte. The three regenerated figures matched the originals when rendered. This verifies that the code reproduces the reported numbers. A human review would be needed to test how well the rules capture what people meant.
+On 15 December 2026, we cleared the saved outputs in temporary copies and ran each notebook in a separate Jupyter kernel, with no API key or previous results folder. All **15 code cells** ran and produced outputs. The pilot recreated the same 120-row sample. The regenerated counts, LaTeX tables, exploratory CSVs, overview and eight private comment exports matched the saved files byte for byte. The three figures matched when rendered.
+
+We then extracted the rebuilt ZIP into a fresh environment and reran the paper notebook without the results folder. The run took about 34 seconds on the test machine. All 192 rows of counts, the three paper tables and the rendered figure matched the originals. The text, tables and chart displayed in the notebook also matched the saved outputs. This confirms that someone else can reproduce the calculations from the supplied data. Assessing how accurately the rules capture what people meant still requires human review.
