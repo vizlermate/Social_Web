@@ -5,11 +5,15 @@ import html
 import json
 import re
 import unicodedata
+import warnings
 from collections import Counter
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from fast_langdetect import detect
+# The bundled lite model never uses the downloader's optional Jupyter progress bar.
+with warnings.catch_warnings():
+    warnings.filterwarnings("ignore", message=r"IProgress not found\.", module=r"tqdm\.auto$")
+    from fast_langdetect import detect
 
 CODES = {"English": "en", "Spanish": "es", "Hindi": "hi", "Hungarian": "hu"}
 # Four dictionaries are searched together on every upload. Romanised Hindi and

@@ -2,23 +2,30 @@
 
 We compared 138,495 top-level comments from the first 14 days of eight Minecraft and Mario trailer uploads in English, Spanish, Hindi and Hungarian.
 
-## Explore the data
+## Start here
 
-- **Compare uploads.** Open the [eight-row overview](results/upload_overview.csv). Each topic column counts comments that mention it. A comment can match several topics. The [paper figure](results/paper/marker-shares.pdf) shows which topic leads on each upload.
-- **Read comments.** Get `Group24_code_and_data.zip` privately from the group, extract it, and open a file in `data/readable/`, such as `mario_spanish.csv`. Each row shows the time, comment and matched topics. A blank topic means the dictionary found no match. Keep individual comments within the group and assessors.
+Open **[Group24_paper.ipynb](Group24_paper.ipynb)** for the paper's three tables, figure and follow-up checks. All three notebooks have saved outputs. You can read them without running any code.
 
-## Reproduce the paper
+The other two notebooks document earlier work. [Group24_pilot.ipynb](Group24_pilot.ipynb) shows how we selected four Minecraft uploads and prepared an unlabelled review sample. [Group24_analysis.ipynb](Group24_analysis.ipynb) explores recurring words and phrases on those uploads. You can run each notebook independently.
 
-From the extracted ZIP folder, run:
+## Reproduce the results
+
+**No YouTube API key is needed for any notebook.** Extract the whole `Group24_code_and_data.zip` before opening the notebooks. The ZIP includes the two saved JSON snapshots in `data/`. These files are private and excluded from Git.
+
+With `uv` installed, run the following in the extracted folder. The first command installs the locked dependencies and may need internet access.
 
 ```powershell
 uv sync --locked
 uv run --locked jupyter lab Group24_paper.ipynb
 ```
 
-Choose **Run All Cells**. The notebook reads the two saved JSON snapshots in `data/` and writes the tables and figure to `results/paper/`. No API key is needed for this step. To rebuild the readable CSVs, run `uv run --locked python export_readable.py`.
+Choose **Run All Cells**. The paper notebook checks both snapshot fingerprints and writes the [counts](results/paper/counts.csv), LaTeX tables and [figure](results/paper/marker-shares.pdf) to `results/paper/`. The other notebooks use the same environment and the Minecraft snapshot.
 
-## Collect new YouTube comments
+The [eight-row overview](results/upload_overview.csv) gives counts for each category. The files in `data/readable/` show individual comments and their matches. A blank topic means no rule matched. Rebuild them with `uv run --locked python export_readable.py`. Keep the ZIP and individual comments within the group and assessors.
+
+## Optional collection of new YouTube comments
+
+Only this step uses a YouTube API key. Skip it when reproducing the paper.
 
 1. Create or select a Google Cloud project, enable **YouTube Data API v3**, then choose **APIs & Services → Credentials → Create credentials → API key**. [Google’s setup guide](https://developers.google.com/youtube/registering_an_application)
 2. Create a plain-text file named **`api.txt`** in the project root, beside `youtube_pilot.py`. Paste only the key on one line. Git ignores this file. Keep it out of shared ZIPs.
